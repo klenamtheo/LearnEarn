@@ -1,0 +1,51 @@
+<form id="paymentForm">
+  <input type="hidden" id="email" value="<?php echo $_SESSION['user']; ?>" />
+  <input type="text" id="subject" placeholder="Subject" required />
+  <input type="date" id="date" required />
+  <input type="time" id="time" required />
+  <textarea id="note" placeholder="Note to tutor..."></textarea>
+  <input type="number" id="amount" placeholder="Amount (e.g., 50)" required />
+  <button type="submit">Pay & Book</button>
+</form>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+  const paymentForm = document.getElementById('paymentForm');
+  paymentForm.addEventListener("submit", payWithPaystack, false);
+
+  function payWithPaystack(e) {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let amount = document.getElementById("amount").value * 100; // kobo
+    let subject = document.getElementById("subject").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let note = document.getElementById("note").value;
+
+    let handler = PaystackPop.setup({
+      key: 'pk_test_411e7ff28469db57fa60d69a81349863e9587dcc', // Replace with your Paystack public key
+      email: email,
+      amount: amount,
+      currency: "GHS",
+      callback: function(response) {
+        fetch('backend/process-payment.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: `reference=${response.reference}&email=${email}&subject=${subject}&date=${date}&time=${time}&note=${note}&amount=${amount}`
+        })
+        .then(res => res.text())
+        .then(data => {
+          alert("Booking successful!");
+          window.location.href = "dashboard.php";
+        });
+      },
+      onClose: function() {
+        alert('Payment cancelled.');
+      }
+    });
+    handler.openIframe();
+  }
+</script>

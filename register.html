@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnEarn - Register</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="assets/logo.png" alt="LearnEarn Logo" class="logo"/>
+    <nav>
+      <button onclick="location.href='index.html'" class="btn-outline">Home</button>
+    </nav>
+  </header>
+
+  <section class="form-container">
+    <form class="form-box" action="backend/register.php" method="POST">
+      <h2>Create an Account</h2>
+
+      <label>Full Name</label>
+      <input type="text" name="full_name" required />
+
+      <label>Role</label>
+      <select name="role" required>
+        <option value="student">Student</option>
+        <option value="tutor">Tutor</option>
+      </select>
+
+      <label>Email</label>
+      <input type="email" name="email" required />
+
+      <label>Ghana Card ID</label>
+      <input type="text" name="ghana_card_id" required />
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+
+      <button type="submit" class="btn">Register</button>
+
+      <p class="form-footer">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </section>
+</body>
+</html>

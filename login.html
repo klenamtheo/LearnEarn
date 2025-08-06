@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LearnEarn - Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="assets/logo.png" alt="LearnEarn Logo" class="logo"/>
+    <nav>
+      <button onclick="location.href='index.html'" class="btn-outline">Home</button>
+    </nav>
+  </header>
+
+  <section class="form-container">
+    <form class="form-box" action="backend/login.php" method="POST">
+      <h2>Login to LearnEarn</h2>
+      <label>Email or Ghana Card ID</label>
+      <input type="text" name="user_id" required />
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+
+      <button type="submit" class="btn">Login</button>
+
+      <p class="form-footer">Don't have an account? <a href="register.html">Register</a></p>
+    </form>
+  </section>
+</body>
+</html>
